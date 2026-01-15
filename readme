@@ -1,0 +1,39 @@
+Here is a concise `README.md`:
+
+---
+
+# M4D: Manifold Entanglement for Robust NIDS
+
+Code implementation for the **M4D** framework: a hybrid defense using deep manifold entanglement to extract robust features for an interpretable Decision Tree classifier in Medical IoT.
+
+## 📋 Requirements
+
+* **Python 3.8+**
+* **Libraries:** `numpy`, `pandas`, `torch`, `scikit-learn`, `tabulate`
+```bash
+pip install numpy pandas torch scikit-learn tabulate
+
+```
+
+
+
+## 📂 Required Files
+
+Ensure these files are in the root directory:
+
+1. `best_model_final.pth`: Pre-trained weights for the feature extractor.
+2. `balanced_train_data.csv` & `balanced_test_data.csv`: Benign/Malicious traffic datasets.
+3. `combined_test_set_*.csv`: Adversarial datasets (e.g., `_BIM.csv`, `_DF.csv`) for robustness testing.
+
+## 🚀 Usage
+
+Run the evaluation pipeline:
+
+```bash
+python evaluation.py
+
+```
+
+## 📉 Output
+
+The script loads the pre-trained model, extracts robust features, trains a Decision Tree, and outputs a performance table (Accuracy, F1, Precision, Recall) on both clean and adversarial data.
